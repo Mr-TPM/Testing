@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probability Misconception Lab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 25%, #fbbf24 50%, #fcd34d 75%, #fef3c7 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: #292524;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ec4899 0%, #f43f5e 50%, #fb923c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: #78716c;
+            font-weight: 600;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 4px solid rgba(255, 255, 255, 1);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #ec4899;
+        }
+
+        h3 {
+            margin-bottom: 1rem;
+            color: #ec4899;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            border: 3px solid #ec4899;
+            color: #292524;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #f43f5e;
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.2);
+        }
+
+        .button {
+            background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+            border: none;
+            color: white;
+            padding: 0.875rem 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 16px;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(236, 72, 153, 0.4), 0 0 0 3px rgba(255, 255, 255, 0.5);
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(236, 72, 153, 0.5), 0 0 0 3px rgba(255, 255, 255, 0.7);
+        }
+
+        .button:active {
+            transform: translateY(-1px);
+        }
+
+        .button:disabled {
+            background: linear-gradient(135deg, #d1d5db 0%, #9ca3af 100%);
+            cursor: not-allowed;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .button.secondary {
+            background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+        }
+
+        .button.primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        }
+
+        .button.amber {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.5), 0 0 0 3px rgba(255, 255, 255, 0.5);
+        }
+
+        .ball {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            animation: slideIn 0.4s ease-out, bounce 0.6s ease-in-out 0.4s;
+        }
+
+        .ball.white {
+            background: linear-gradient(135deg, #ffffff 0%, #fef3c7 100%);
+        }
+
+        .ball.red {
+            background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+        }
+
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .flex {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .outcome-box {
+            padding: 0.75rem 1.25rem;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(251, 146, 60, 0.1));
+            border: 3px solid rgba(236, 72, 153, 0.3);
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .result-box {
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(251, 146, 60, 0.15));
+            borderRadius: 8px;
+            text-align: center;
+            border: 3px solid rgba(236, 72, 153, 0.3);
+            border-radius: 8px;
+        }
+
+        .result-box .label {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            color: #ec4899;
+            font-weight: 600;
+        }
+
+        .result-box .count {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #292524;
+        }
+
+        .result-box .percentage {
+            font-size: 0.9rem;
+            color: #78716c;
+            margin-top: 0.25rem;
+        }
+
+        .info-box {
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(251, 146, 60, 0.1));
+            border-radius: 8px;
+            border: 3px solid rgba(236, 72, 153, 0.3);
+        }
+
+        .ponder-box {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%);
+            border-radius: 16px;
+            border: 3px solid rgba(139, 92, 246, 0.4);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .notice-box {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.2) 0%, rgba(245, 158, 11, 0.2) 100%);
+            border-radius: 12px;
+            border: 3px solid rgba(251, 191, 36, 0.5);
+            margin-bottom: 2rem;
+        }
+
+        .reveal-card {
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.2) 0%, rgba(196, 181, 253, 0.2) 100%);
+            border: 4px solid rgba(139, 92, 246, 0.4);
+        }
+
+        .chart-container {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            border: 2px solid rgba(236, 72, 153, 0.2);
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 350px;
+            gap: 0.5rem;
+            padding: 2rem 1rem 1rem 1rem;
+            border-bottom: 3px solid #78716c;
+            position: relative;
+        }
+
+        .bar-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            height: 100%;
+            justify-content: flex-end;
+            min-width: 60px;
+        }
+
+        .bar-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .bar {
+            width: 100%;
+            max-width: 80px;
+            background: linear-gradient(to top, #ec4899, #f87171);
+            border-radius: 8px 8px 0 0;
+            transition: all 0.3s ease;
+            position: relative;
+            min-height: 5px;
+        }
+
+        .bar:hover {
+            filter: brightness(1.1);
+            transform: scaleY(1.02);
+        }
+
+        .bar-label {
+            text-align: center;
+            margin-top: 0.75rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #292524;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 700;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            color: #292524;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        th, td {
+            padding: 0.75rem;
+        }
+
+        th {
+            text-align: left;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+        }
+
+        td {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        tr:nth-child(even) {
+            background: rgba(236, 72, 153, 0.05);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(236, 72, 153, 0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 1rem;
+            border: 2px solid rgba(236, 72, 153, 0.3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ec4899, #f43f5e, #fb923c);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-2 {
+            margin-top: 2rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+
+        .calc-box {
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .calc-box.wrong {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.15) 0%, rgba(239, 68, 68, 0.15) 100%);
+            border: 3px solid rgba(244, 63, 94, 0.4);
+        }
+
+        .calc-box.correct {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(16, 185, 129, 0.15) 100%);
+            border: 3px solid rgba(34, 197, 94, 0.4);
+        }
+
+        .calc-box h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .calc-box.wrong h3 {
+            color: #f43f5e;
+        }
+
+        .calc-box.correct h3 {
+            color: #10b981;
+        }
+
+        .code-block {
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.95rem;
+            background: rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .insight-box {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(254, 243, 199, 0.9) 100%);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border: 3px solid rgba(236, 72, 153, 0.3);
+        }
+
+        .understanding-sub {
+            padding: 1.5rem;
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            border: 2px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .understanding-sub h4 {
+            color: #8b5cf6;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Probability Misconception Lab</h1>
+            <p class="subtitle">Why aren't all outcomes equally likely? 🎲</p>
+        </header>
+
+        <!-- Step 1: Setup -->
+        <div id="step1" class="card">
+            <h2>Step 1: Setup Your Experiment</h2>
+            <div class="grid">
+                <div>
+                    <label>Total Number of Balls</label>
+                    <input type="number" id="totalBalls" value="100" min="2" max="200">
+                </div>
+                <div>
+                    <label>Number of White Balls (rest are red)</label>
+                    <input type="number" id="whiteBalls" value="99" min="0">
+                </div>
+                <div class="info-box">
+                    <p><strong style="color: #ec4899;">Current Setup:</strong> <span id="setupSummary"></span></p>
+                </div>
+            </div>
+            <button class="button mt-2" onclick="goToStep2()">Continue to Step 2</button>
+        </div>
+
+        <!-- Step 2: Define Experiment -->
+        <div id="step2" class="card hidden">
+            <h2>Step 2: Define Your Experiment</h2>
+            <div class="grid">
+                <div>
+                    <label>How many balls to draw?</label>
+                    <input type="number" id="ballsToDraw" value="2" min="1">
+                </div>
+                <div style="padding: 1.5rem; background: rgba(255, 255, 255, 0.5); border-radius: 12px;">
+                    <h3>Possible Outcomes:</h3>
+                    <div id="possibleOutcomes" class="flex"></div>
+                </div>
+            </div>
+            <div class="flex mt-2">
+                <button class="button secondary" onclick="goToStep1()">Back</button>
+                <button class="button" onclick="goToStep3()">Start Drawing Balls</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Manual Drawing -->
+        <div id="step3" class="card hidden">
+            <h2>Step 3: Draw Balls Manually</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #57534e;">
+                Click "Draw Ball" to randomly draw each ball. <span id="drawInstructions"></span>
+            </p>
+
+            <div style="padding: 1.5rem; background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(251, 146, 60, 0.1)); border-radius: 12px; margin-bottom: 2rem; border: 3px solid rgba(236, 72, 153, 0.3);">
+                <h3>Current Draw (<span id="currentDrawCount">0</span>/<span id="totalDrawCount">0</span>)</h3>
+                <div id="currentDraw" class="flex" style="min-height: 80px; align-items: center;"></div>
+            </div>
+
+            <div style="padding: 1.5rem; background: rgba(255, 255, 255, 0.5); border-radius: 12px; margin-bottom: 2rem; text-align: center;">
+                <button class="button" id="drawButton" onclick="drawRandomBall()" style="font-size: 1.25rem; padding: 1.25rem 3rem;">
+                    Draw Ball 1
+                </button>
+                <p style="margin-top: 1rem; color: #78716c; font-weight: 600;">
+                    <span id="remainingBalls">0</span> ball(s) remaining in the bag
+                </p>
+                <button class="button amber hidden" id="recordButton" onclick="recordDraw()" style="margin-top: 1.5rem; font-size: 1.1rem; padding: 1rem 2.5rem;">
+                    📝 Record Draw & Reset
+                </button>
+            </div>
+
+            <div style="padding: 1.5rem; background: rgba(255, 255, 255, 0.5); border-radius: 12px; margin-bottom: 2rem;">
+                <h3>Results So Far</h3>
+                <div id="resultsGrid" class="results-grid"></div>
+            </div>
+
+            <div class="flex">
+                <button class="button primary" onclick="goToStep4()">Continue to Reflection</button>
+                <button class="button secondary" onclick="goToStep2()">Back to Setup</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Point to Ponder -->
+        <div id="step4" class="card hidden">
+            <h2 style="font-size: 2.5rem; color: #8b5cf6; text-align: center;">Point to Ponder 🤔</h2>
+            
+            <div class="ponder-box">
+                <p style="font-size: 1.5rem; font-weight: 600; line-height: 1.6; color: #292524;">
+                    Do the results you obtained agree with your intuition?
+                </p>
+                <p style="font-size: 1.1rem; margin-top: 1rem; color: #78716c;">
+                    Many people expect all outcomes to be equally likely. Are they?
+                </p>
+            </div>
+
+            <div style="padding: 1.5rem; background: rgba(255, 255, 255, 0.5); border-radius: 12px; margin-bottom: 2rem;">
+                <h3>Your Manual Results</h3>
+                <div id="manualResultsGrid" class="results-grid"></div>
+            </div>
+
+            <p style="font-size: 1.1rem; text-align: center; margin-bottom: 2rem; color: #57534e;">
+                Let's run a large-scale simulation to see what happens over 10,000 trials...
+            </p>
+
+            <div class="flex" style="justify-content: center;">
+                <button class="button secondary" onclick="goToStep3()">Back to Drawing</button>
+                <button class="button" id="simulateButton" onclick="runSimulation()">Run 10,000 Trial Simulation</button>
+            </div>
+
+            <div id="simulationProgress" class="hidden mt-2">
+                <p class="text-center" style="font-weight: 600; margin-bottom: 0.5rem;">
+                    Progress: <span id="progressPercent">0</span>%
+                </p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5: Simulation Results -->
+        <div id="step5" class="card hidden">
+            <h2>Step 5: Simulation Results (10,000 Trials)</h2>
+
+            <div class="chart-container">
+                <div id="barChart" class="bar-chart"></div>
+            </div>
+
+            <div style="padding: 1.5rem; background: rgba(255, 255, 255, 0.5); border-radius: 12px; margin-bottom: 2rem;">
+                <h3>Observed vs Theoretical Probabilities</h3>
+                <div style="overflow-x: auto;">
+                    <table id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Outcome</th>
+                                <th style="text-align: right;">Count</th>
+                                <th style="text-align: right;">Observed %</th>
+                                <th style="text-align: right;">Theoretical %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="notice-box">
+                <p style="font-size: 1.1rem; line-height: 1.6; color: #92400e; margin: 0;">
+                    <strong>Notice:</strong> The outcomes are NOT equally likely! Some occur much more frequently than others. Why is this?
+                </p>
+            </div>
+
+            <button class="button" onclick="showReveal()">Show Why (The Reveal)</button>
+        </div>
+
+        <!-- Step 6: The Reveal -->
+        <div id="step6" class="card reveal-card hidden">
+            <h2 style="font-size: 2.5rem; color: #8b5cf6; text-align: center;" id="reveal-section">
+                The Reveal: Why Outcomes Aren't Equally Likely 🎯
+            </h2>
+
+            <div class="insight-box">
+                <h3 style="color: #8b5cf6; font-family: 'Fredoka', sans-serif; font-weight: 700;">
+                    The Key Insight: Identical Balls Must Be Distinguished
+                </h3>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+                    In probability, we need to treat each ball as unique, even if they look identical. 
+                    Imagine labeling each white ball as W₁, W₂, W₃, ... and each red ball as R₁, R₂, ...
+                </p>
+                
+                <div class="understanding-sub">
+                    <h4>💡 Understanding the Difference</h4>
+                    <p id="understandingText" style="font-size: 1.1rem; line-height: 1.8; margin: 0;"></p>
+                </div>
+            </div>
+
+            <div class="calc-box wrong">
+                <h3>❌ Naive (Incorrect) Calculation</h3>
+                <p id="naiveCalcText" style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;"></p>
+                <div class="code-block" id="naiveCalcResults"></div>
+            </div>
+
+            <div class="calc-box correct">
+                <h3>✓ Correct Calculation</h3>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+                    We need to count the number of ways to get each outcome when balls are distinguishable:
+                </p>
+                <div class="code-block" id="correctCalcResults"></div>
+            </div>
+
+            <div class="text-center mt-2">
+                <button class="button primary" onclick="startNewExperiment()">Start New Experiment</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let state = {
+            step: 1,
+            totalBalls: 100,
+            whiteBalls: 99,
+            ballsToDraw: 2,
+            currentDraw: [],
+            availableBalls: [],
+            manualResults: {},
+            simulationResults: null
+        };
+
+        // Initialize
+        function init() {
+            updateSetupSummary();
+            document.getElementById('totalBalls').addEventListener('change', updateSetupSummary);
+            document.getElementById('whiteBalls').addEventListener('change', updateSetupSummary);
+        }
+
+        function updateSetupSummary() {
+            const total = parseInt(document.getElementById('totalBalls').value) || 1;
+            let white = parseInt(document.getElementById('whiteBalls').value) || 0;
+            
+            // Ensure white balls don't exceed total - 1
+            if (white >= total) {
+                white = total - 1;
+                document.getElementById('whiteBalls').value = white;
+            }
+            
+            const red = total - white;
+            document.getElementById('setupSummary').textContent = 
+                `${white} white ball${white !== 1 ? 's' : ''}, ${red} red ball${red !== 1 ? 's' : ''}`;
+        }
+
+        // Navigation
+        function goToStep1() {
+            hideAllSteps();
+            document.getElementById('step1').classList.remove('hidden');
+            state.step = 1;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToStep2() {
+            state.totalBalls = parseInt(document.getElementById('totalBalls').value);
+            state.whiteBalls = parseInt(document.getElementById('whiteBalls').value);
+            
+            hideAllSteps();
+            document.getElementById('step2').classList.remove('hidden');
+            state.step = 2;
+            updatePossibleOutcomes();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToStep3() {
+            state.ballsToDraw = parseInt(document.getElementById('ballsToDraw').value);
+            
+            hideAllSteps();
+            document.getElementById('step3').classList.remove('hidden');
+            state.step = 3;
+            initializeManualResults();
+            resetBalls();
+            updateDrawUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToStep4() {
+            hideAllSteps();
+            document.getElementById('step4').classList.remove('hidden');
+            state.step = 4;
+            displayManualResults();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToStep5() {
+            hideAllSteps();
+            document.getElementById('step5').classList.remove('hidden');
+            state.step = 5;
+            displaySimulationResults();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showReveal() {
+            document.getElementById('step6').classList.remove('hidden');
+            displayReveal();
+            setTimeout(() => {
+                document.getElementById('reveal-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        function startNewExperiment() {
+            state = {
+                step: 1,
+                totalBalls: 100,
+                whiteBalls: 99,
+                ballsToDraw: 2,
+                currentDraw: [],
+                availableBalls: [],
+                manualResults: {},
+                simulationResults: null
+            };
+            document.getElementById('totalBalls').value = 100;
+            document.getElementById('whiteBalls').value = 99;
+            document.getElementById('ballsToDraw').value = 2;
+            updateSetupSummary();
+            hideAllSteps();
+            document.getElementById('step1').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function hideAllSteps() {
+            for (let i = 1; i <= 6; i++) {
+                document.getElementById('step' + i).classList.add('hidden');
+            }
+        }
+
+        // Step 2 functions
+        function updatePossibleOutcomes() {
+            const outcomes = generateOutcomes();
+            const container = document.getElementById('possibleOutcomes');
+            container.innerHTML = '';
+            
+            outcomes.forEach(outcome => {
+                const div = document.createElement('div');
+                div.className = 'outcome-box';
+                div.textContent = `${outcome.white} White, ${outcome.red} Red`;
+                container.appendChild(div);
+            });
+        }
+
+        function generateOutcomes() {
+            const outcomes = [];
+            const redBalls = state.totalBalls - state.whiteBalls;
+            
+            for (let w = 0; w <= Math.min(state.ballsToDraw, state.whiteBalls); w++) {
+                const r = state.ballsToDraw - w;
+                if (r <= redBalls) {
+                    outcomes.push({ white: w, red: r });
+                }
+            }
+            return outcomes;
+        }
+
+        function outcomeKey(outcome) {
+            return `${outcome.white}W-${outcome.red}R`;
+        }
+
+        // Step 3 functions
+        function initializeManualResults() {
+            const outcomes = generateOutcomes();
+            state.manualResults = {};
+            outcomes.forEach(outcome => {
+                state.manualResults[outcomeKey(outcome)] = 0;
+            });
+            updateResultsDisplay();
+        }
+
+        function resetBalls() {
+            state.availableBalls = [];
+            state.currentDraw = [];
+            
+            for (let i = 0; i < state.whiteBalls; i++) {
+                state.availableBalls.push({ type: 'white', id: `W${i + 1}` });
+            }
+            
+            const redBalls = state.totalBalls - state.whiteBalls;
+            for (let i = 0; i < redBalls; i++) {
+                state.availableBalls.push({ type: 'red', id: `R${i + 1}` });
+            }
+            
+            // Shuffle
+            for (let i = state.availableBalls.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [state.availableBalls[i], state.availableBalls[j]] = [state.availableBalls[j], state.availableBalls[i]];
+            }
+            
+            updateDrawUI();
+        }
+
+        function drawRandomBall() {
+            if (state.currentDraw.length < state.ballsToDraw && state.availableBalls.length > 0) {
+                const randomIndex = Math.floor(Math.random() * state.availableBalls.length);
+                const ball = state.availableBalls.splice(randomIndex, 1)[0];
+                state.currentDraw.push(ball);
+                updateDrawUI();
+            }
+        }
+
+        function updateDrawUI() {
+            // Update current draw display
+            const drawContainer = document.getElementById('currentDraw');
+            drawContainer.innerHTML = '';
+            state.currentDraw.forEach(ball => {
+                const div = document.createElement('div');
+                div.className = `ball ${ball.type}`;
+                drawContainer.appendChild(div);
+            });
+
+            // Update counters
+            document.getElementById('currentDrawCount').textContent = state.currentDraw.length;
+            document.getElementById('totalDrawCount').textContent = state.ballsToDraw;
+            document.getElementById('remainingBalls').textContent = state.availableBalls.length;
+            document.getElementById('drawInstructions').textContent = 
+                `Draw ${state.ballsToDraw} ball${state.ballsToDraw > 1 ? 's' : ''} for each trial.`;
+
+            // Update draw button
+            const drawButton = document.getElementById('drawButton');
+            const recordButton = document.getElementById('recordButton');
+            
+            if (state.currentDraw.length >= state.ballsToDraw) {
+                drawButton.textContent = 'Draw Complete';
+                drawButton.disabled = true;
+                recordButton.classList.remove('hidden');
+            } else {
+                drawButton.textContent = `Draw Ball ${state.currentDraw.length + 1}`;
+                drawButton.disabled = false;
+                recordButton.classList.add('hidden');
+            }
+        }
+
+        function recordDraw() {
+            const whiteCount = state.currentDraw.filter(b => b.type === 'white').length;
+            const redCount = state.currentDraw.filter(b => b.type === 'red').length;
+            const key = outcomeKey({ white: whiteCount, red: redCount });
+            
+            state.manualResults[key]++;
+            updateResultsDisplay();
+            resetBalls();
+        }
+
+        function updateResultsDisplay() {
+            const outcomes = generateOutcomes();
+            const container = document.getElementById('resultsGrid');
+            container.innerHTML = '';
+            
+            outcomes.forEach(outcome => {
+                const key = outcomeKey(outcome);
+                const div = document.createElement('div');
+                div.className = 'result-box';
+                div.innerHTML = `
+                    <div class="label">${key}</div>
+                    <div class="count">${state.manualResults[key] || 0}</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Step 4 functions
+        function displayManualResults() {
+            const outcomes = generateOutcomes();
+            const container = document.getElementById('manualResultsGrid');
+            container.innerHTML = '';
+            
+            const total = Object.values(state.manualResults).reduce((a, b) => a + b, 0);
+            
+            outcomes.forEach(outcome => {
+                const key = outcomeKey(outcome);
+                const count = state.manualResults[key] || 0;
+                const percentage = total > 0 ? ((count / total) * 100).toFixed(1) : 0;
+                
+                const div = document.createElement('div');
+                div.className = 'result-box';
+                div.innerHTML = `
+                    <div class="label">${key}</div>
+                    <div class="count">${count}</div>
+                    <div class="percentage">${percentage}%</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        async function runSimulation() {
+            const button = document.getElementById('simulateButton');
+            button.disabled = true;
+            button.textContent = 'Running Simulation...';
+            
+            document.getElementById('simulationProgress').classList.remove('hidden');
+            
+            const outcomes = generateOutcomes();
+            const results = {};
+            outcomes.forEach(outcome => {
+                results[outcomeKey(outcome)] = 0;
+            });
+
+            const totalIterations = 10000;
+            const chunkSize = 1000;
+            const redBalls = state.totalBalls - state.whiteBalls;
+
+            for (let chunk = 0; chunk < totalIterations / chunkSize; chunk++) {
+                await new Promise(resolve => setTimeout(resolve, 0));
+                
+                for (let i = 0; i < chunkSize; i++) {
+                    const balls = [];
+                    for (let j = 0; j < state.whiteBalls; j++) balls.push('white');
+                    for (let j = 0; j < redBalls; j++) balls.push('red');
+                    
+                    const drawn = [];
+                    for (let j = 0; j < state.ballsToDraw; j++) {
+                        const idx = Math.floor(Math.random() * balls.length);
+                        drawn.push(balls[idx]);
+                        balls.splice(idx, 1);
+                    }
+                    
+                    const whiteCount = drawn.filter(b => b === 'white').length;
+                    const redCount = drawn.filter(b => b === 'red').length;
+                    const key = outcomeKey({ white: whiteCount, red: redCount });
+                    results[key]++;
+                }
+                
+                const progress = ((chunk + 1) * chunkSize / totalIterations) * 100;
+                document.getElementById('progressPercent').textContent = progress.toFixed(0);
+                document.getElementById('progressFill').style.width = progress + '%';
+            }
+
+            state.simulationResults = results;
+            goToStep5();
+        }
+
+        // Step 5 functions
+        function displaySimulationResults() {
+            const outcomes = generateOutcomes();
+            
+            // Create bar chart
+            const chartContainer = document.getElementById('barChart');
+            chartContainer.innerHTML = '';
+            
+            const maxValue = Math.max(...Object.values(state.simulationResults));
+            
+            outcomes.forEach(outcome => {
+                const key = outcomeKey(outcome);
+                const value = state.simulationResults[key];
+                const heightPercent = (value / maxValue) * 100;
+                
+                // Create wrapper
+                const barWrapper = document.createElement('div');
+                barWrapper.className = 'bar-wrapper';
+                
+                // Create bar container
+                const barContainer = document.createElement('div');
+                barContainer.className = 'bar-container';
+                
+                // Create bar
+                const bar = document.createElement('div');
+                bar.className = 'bar';
+                bar.style.height = heightPercent + '%';
+                
+                // Create value label
+                const valueLabel = document.createElement('div');
+                valueLabel.className = 'bar-value';
+                valueLabel.textContent = value.toLocaleString();
+                bar.appendChild(valueLabel);
+                
+                // Create outcome label
+                const label = document.createElement('div');
+                label.className = 'bar-label';
+                label.textContent = key;
+                
+                // Assemble
+                barContainer.appendChild(bar);
+                barWrapper.appendChild(barContainer);
+                barWrapper.appendChild(label);
+                chartContainer.appendChild(barWrapper);
+            });
+
+            // Create table
+            const tbody = document.getElementById('resultsTableBody');
+            tbody.innerHTML = '';
+            
+            const theoreticalProbs = calculateProbabilities();
+            
+            outcomes.forEach((outcome, idx) => {
+                const key = outcomeKey(outcome);
+                const count = state.simulationResults[key];
+                const observed = (count / 10000 * 100).toFixed(2);
+                const theoretical = (theoreticalProbs[key] * 100).toFixed(2);
+                
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="color: #ec4899; font-weight: 600;">${key}</td>
+                    <td style="text-align: right;">${count}</td>
+                    <td style="text-align: right;">${observed}%</td>
+                    <td style="text-align: right;">${theoretical}%</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Step 6 functions
+        function displayReveal() {
+            const outcomes = generateOutcomes();
+            const redBalls = state.totalBalls - state.whiteBalls;
+            
+            // Understanding text
+            document.getElementById('understandingText').textContent = 
+                `With ${state.whiteBalls} white ball${state.whiteBalls !== 1 ? 's' : ''} and ${redBalls} red ball${redBalls !== 1 ? 's' : ''}, ` +
+                `there are many more ways to draw outcomes with more white balls because there are more white balls to choose from. ` +
+                `Each specific selection (like W₁-W₂ vs W₁-W₃) is equally likely, but outcomes like "2 white" combine many such selections, ` +
+                `making them more probable overall.`;
+
+            // Naive calculation
+            const naiveProb = 1 / outcomes.length;
+            document.getElementById('naiveCalcText').textContent = 
+                `"There are ${outcomes.length} possible outcomes, so each has probability 1/${outcomes.length} = ${(naiveProb * 100).toFixed(2)}%"`;
+            
+            const naiveResults = document.getElementById('naiveCalcResults');
+            naiveResults.innerHTML = '';
+            outcomes.forEach(outcome => {
+                const div = document.createElement('div');
+                div.style.marginBottom = '0.5rem';
+                div.textContent = `${outcomeKey(outcome)}: ${(naiveProb * 100).toFixed(2)}%`;
+                naiveResults.appendChild(div);
+            });
+
+            // Correct calculation
+            const theoreticalProbs = calculateProbabilities();
+            const totalCombinations = combination(state.totalBalls, state.ballsToDraw);
+            
+            const correctResults = document.getElementById('correctCalcResults');
+            correctResults.innerHTML = '';
+            
+            const totalDiv = document.createElement('div');
+            totalDiv.style.marginBottom = '1.5rem';
+            totalDiv.style.paddingBottom = '1rem';
+            totalDiv.style.borderBottom = '1px solid rgba(0,0,0,0.2)';
+            totalDiv.innerHTML = `
+                <div style="color: #3b82f6; font-weight: 700;">Total ways to choose ${state.ballsToDraw} balls from ${state.totalBalls}:</div>
+                <div style="margin-left: 1rem; color: #292524; font-size: 1.1rem; margin-top: 0.5rem; font-weight: 700;">
+                    C(${state.totalBalls}, ${state.ballsToDraw}) = ${totalCombinations.toLocaleString()}
+                </div>
+            `;
+            correctResults.appendChild(totalDiv);
+            
+            outcomes.forEach(outcome => {
+                const key = outcomeKey(outcome);
+                const ways = combination(state.whiteBalls, outcome.white) * combination(redBalls, outcome.red);
+                const prob = theoreticalProbs[key];
+                
+                const div = document.createElement('div');
+                div.style.marginBottom = '1.5rem';
+                div.innerHTML = `
+                    <div style="color: #10b981; font-weight: 700;">${key}:</div>
+                    <div style="margin-left: 1rem; color: #57534e; margin-top: 0.25rem;">
+                        C(${state.whiteBalls}, ${outcome.white}) × C(${redBalls}, ${outcome.red}) = ${ways.toLocaleString()} ways
+                    </div>
+                    <div style="margin-left: 1rem; color: #57534e; margin-top: 0.25rem;">
+                        ${ways.toLocaleString()} ÷ ${totalCombinations.toLocaleString()} = ${prob.toFixed(6)}
+                    </div>
+                    <div style="margin-left: 1rem; color: #292524; font-weight: 700; margin-top: 0.25rem;">
+                        Probability: ${(prob * 100).toFixed(4)}%
+                    </div>
+                `;
+                correctResults.appendChild(div);
+            });
+        }
+
+        // Math functions
+        function factorial(n) {
+            if (n <= 1) return 1;
+            return n * factorial(n - 1);
+        }
+
+        function combination(n, k) {
+            if (k > n) return 0;
+            return factorial(n) / (factorial(k) * factorial(n - k));
+        }
+
+        function calculateProbabilities() {
+            const outcomes = generateOutcomes();
+            const probabilities = {};
+            const totalWays = combination(state.totalBalls, state.ballsToDraw);
+            const redBalls = state.totalBalls - state.whiteBalls;
+
+            outcomes.forEach(outcome => {
+                const ways = combination(state.whiteBalls, outcome.white) * combination(redBalls, outcome.red);
+                probabilities[outcomeKey(outcome)] = ways / totalWays;
+            });
+
+            return probabilities;
+        }
+
+        // Start the app
+        init();
+    </script>
+</body>
+</html>
